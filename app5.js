@@ -49,6 +49,32 @@ app.get("/keiyo_add", (req, res) => {
   res.redirect('/public/keiyo_add.html');
 });
 
+// 駅以外のデータの例：山の一覧と追加
+let mountain = [
+  { id:1, name:"富士山", height:3776, area:"山梨県・静岡県"},
+  { id:2, name:"北岳", height:3193, area:"山梨県"},
+  { id:3, name:"奥穂高岳", height:3190, area:"長野県・岐阜県"},
+  { id:4, name:"高尾山", height:599, area:"東京都"},
+];
+
+app.get("/mountain", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('mountain', { data: mountain });
+});
+
+app.get("/mountain_add", (req, res) => {
+  const newdata = {
+    id: mountain.length + 1,
+    name: req.query.name,
+    height: Number( req.query.height ),
+    area: req.query.area
+  };
+  mountain.push( newdata );
+  // 追加した結果をすぐ確認できるように一覧を表示する
+  // （再読み込みで二重に登録されないようにリダイレクトする）
+  res.redirect('/mountain');
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";
