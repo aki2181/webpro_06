@@ -11,13 +11,15 @@
       <tr><th>ID</th><th>場所の名前</th><th>建物・階</th><th>混雑状況</th></tr>
     </thead>
     <tbody>
+      <% let number = 0 %> 
       <% for( let row of data ) { %>
         <tr>
           <td><%= row.id %></td>
-          <td><%= row.name %></td>
+          <td><a href="/spots/<%= number %>"><%= row.name %></a></td>   
           <td><%= row.building %></td>
           <td><%= row.crowd %></td>
         </tr>
+        <% number += 1 %>
       <% } %>
     </tbody>
   </table>
