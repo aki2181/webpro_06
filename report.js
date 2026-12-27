@@ -16,6 +16,30 @@ app.get("/spots", (req, res) => {
     res.render('spots_list', {data: spots} );
   });
 
+  // 新規登録（入力画面）
+app.get("/spots/create", (req, res) => {
+  res.redirect('/public/spots_new.html');
+});
+
+// 新規登録（登録処理）
+app.post("/spots", (req, res) => {
+  let id = 1;
+  for( let row of spots ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  spots.push( {
+    id: id,
+    name: req.body.name,
+    building: req.body.building,
+    seat: req.body.seat,
+    outlet: req.body.outlet,
+    hours: req.body.hours,
+    crowd: req.body.crowd,
+    memo: req.body.memo,
+    reported: ""
+  } );
+  res.redirect('/spots');
+});
   // 詳細
 app.get("/spots/:number", (req, res) => {
   const number = req.params.number;
