@@ -70,4 +70,20 @@ app.post("/spots/update/:number", (req, res) => {
   res.redirect('/spots');
 });
 
+// Delete（確認画面）
+app.get("/spots/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = spots[ number ];
+  if( !detail ) return res.status(404).send('場所が見つかりません');
+  res.render('spots_delete', {id: number, data: detail} );
+});
+
+// Delete（削除処理）
+app.post("/spots/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( !spots[ number ] ) return res.status(404).send('場所が見つかりません');
+  spots.splice( number, 1 );
+  res.redirect('/spots');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
