@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>研究室一覧</title>
+</head>
+<body>
+  <h2>研究室の一覧</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>研究室名</th><th>教授名</th><th>検討状況</th><th>報告</th></tr>
+    </thead>
+    <tbody>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr>
+          <td><%= row.id %></td>
+          <td><a href="/labs/<%= number %>"><%= row.name %></a></td>
+          <td><%= row.professor %></td>
+          <td><%= row.status %></td>
+          <td>
+            <form action="/labs/report/<%= number %>" method="POST">
+              <button type="submit" name="status" value="気になる">気になる</button>
+              <button type="submit" name="status" value="見学した">見学した</button>
+            </form>
+          </td>
+        </tr>
+        <% number += 1 %>
+      <% } %>
+    </tbody>
+  </table>
+  <a href="/labs/create">追加</a>
+</body>
+</html>

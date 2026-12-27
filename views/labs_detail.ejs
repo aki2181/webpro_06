@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>研究室名</td><td><%= data.name %></td></tr>
+    <tr><td>教授名</td><td><%= data.professor %></td></tr>
+    <tr><td>分野</td><td><%= data.category %></td></tr>
+    <tr><td>科研費ランキング（順位）</td><td><%= data.money %></td></tr>
+    <tr><td>雰囲気・備考</td><td><%= data.atmosphere %></td></tr>
+    <tr><td>検討状況</td><td><%= data.status %></td></tr>
+  </table>
+  <form action="/labs/report/<%= id %>" method="POST">
+    <button type="submit" name="status" value="気になる">気になる</button>
+    <button type="submit" name="status" value="見学した">見学した</button>
+  </form>
+  <a href="/labs/edit/<%= id %>">編集</a>
+  <a href="/labs/delete/<%= id %>">削除</a>
+  <a href="/labs">一覧に戻る</a>
+</body>
+</html>

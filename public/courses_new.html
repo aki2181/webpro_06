@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>履修科目の新規登録</title>
+</head>
+<body>
+  <h2>履修科目の新規登録</h2>
+  <form action="/courses" method="POST">
+    <table>
+      <tr><td><label for="name">科目名</label></td><td><input type="text" name="name" id="name" required></td></tr>
+      <tr><td>曜日</td><td><input type="radio" name="day" id="day_1" value="月" required>
+        <label for="day_1">月</label>
+        <input type="radio" name="day" id="day_2" value="火" required>
+        <label for="day_2">火</label>
+        <input type="radio" name="day" id="day_3" value="水" required>
+        <label for="day_3">水</label>
+        <input type="radio" name="day" id="day_4" value="木" required>
+        <label for="day_4">木</label>
+        <input type="radio" name="day" id="day_5" value="金" required>
+        <label for="day_5">金</label>
+        <input type="radio" name="day" id="day_6" value="土" required>
+        <label for="day_6">土</label></td></tr>
+      <tr><td><label for="period">時限</label></td><td><input type="number" name="period" id="period" min="1" required></td></tr>
+      <tr><td><label for="teacher">担当教員</label></td><td><input type="text" name="teacher" id="teacher" required></td></tr>
+      <tr><td><label for="credits">単位数</label></td><td><input type="number" name="credits" id="credits" min="1" required></td></tr>
+      <tr><td><label for="memo">評価方法・メモ</label></td><td><input type="text" name="memo" id="memo"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/courses">一覧に戻る</a>
+</body>
+</html>

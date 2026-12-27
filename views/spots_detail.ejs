@@ -18,6 +18,11 @@
     <tr><td>最後に報告された時刻</td><td><%= data.reported %></td></tr>
     <tr><td>メモ</td><td><%= data.memo %></td></tr>
   </table>
+  <form action="/spots/report/<%= id %>" method="POST">
+    <button type="submit" name="crowd" value="空いている">空いている</button>
+    <button type="submit" name="crowd" value="普通">普通</button>
+    <button type="submit" name="crowd" value="混んでいる">混んでいる</button>
+  </form>
   <a href="/spots/edit/<%= id %>">編集</a>
   <a href="/spots/delete/<%= id %>">削除</a>
   <a href="/spots">一覧に戻る</a>

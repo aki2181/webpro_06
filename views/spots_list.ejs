@@ -8,7 +8,7 @@
   <h2>休憩スポットの一覧</h2>
   <table>
     <thead>
-      <tr><th>ID</th><th>場所の名前</th><th>建物・階</th><th>混雑状況</th></tr>
+      <tr><th>ID</th><th>場所の名前</th><th>建物・階</th><th>混雑状況</th><th>報告</th></tr>
     </thead>
     <tbody>
       <% let number = 0 %> 
@@ -18,6 +18,13 @@
           <td><a href="/spots/<%= number %>"><%= row.name %></a></td>   
           <td><%= row.building %></td>
           <td><%= row.crowd %></td>
+          <td>
+            <form action="/spots/report/<%= number %>" method="POST">
+              <button type="submit" name="crowd" value="空いている">空いている</button>
+              <button type="submit" name="crowd" value="普通">普通</button>
+              <button type="submit" name="crowd" value="混んでいる">混んでいる</button>
+            </form>
+          </td>
         </tr>
         <% number += 1 %>
       <% } %>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>科目名</td><td><%= data.name %></td></tr>
+    <tr><td>曜日</td><td><%= data.day %></td></tr>
+    <tr><td>時限</td><td><%= data.period %></td></tr>
+    <tr><td>担当教員</td><td><%= data.teacher %></td></tr>
+    <tr><td>単位数</td><td><%= data.credits %></td></tr>
+    <tr><td>欠席回数</td><td><%= data.absence %></td></tr>
+    <tr><td>評価方法・メモ</td><td><%= data.memo %></td></tr>
+  </table>
+  <form action="/courses/report/<%= id %>" method="POST">
+    <button type="submit">欠席した</button>
+  </form>
+  <a href="/courses/edit/<%= id %>">編集</a>
+  <a href="/courses/delete/<%= id %>">削除</a>
+  <a href="/courses">一覧に戻る</a>
+</body>
+</html>
