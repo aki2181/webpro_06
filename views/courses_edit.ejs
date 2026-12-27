@@ -21,7 +21,7 @@
         <label for="day_5">金</label>
         <input type="radio" name="day" id="day_6" value="土" <% if( data.day=='土' ) { %>checked<% } %> required>
         <label for="day_6">土</label></td></tr>
-      <tr><td><label for="period">時限</label></td><td><input type="number" name="period" id="period" min="1" value="<%= data.period %>" required></td></tr>
+      <tr><td><label for="period">時限</label></td><td><input type="text" name="period" id="period" value="<%= data.period %>" required></td></tr>
       <tr><td><label for="teacher">担当教員</label></td><td><input type="text" name="teacher" id="teacher" value="<%= data.teacher %>" required></td></tr>
       <tr><td><label for="credits">単位数</label></td><td><input type="number" name="credits" id="credits" min="1" value="<%= data.credits %>" required></td></tr>
       <tr><td><label for="absence">欠席回数</label></td><td><input type="number" name="absence" id="absence" min="0" value="<%= data.absence %>" required></td></tr>

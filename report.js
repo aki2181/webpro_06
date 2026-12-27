@@ -98,11 +98,8 @@ app.post("/spots/report/:number", (req, res) => {
 });
 
 // ==================== 履修科目 ====================
-// ※担当教員は架空の名前
 let courses = [
-  { id:1, name:"Webプログラミング", day:"月", period:3, teacher:"見本 一郎", credits:2, absence:0, memo:"レポート2回" },
-  { id:2, name:"情報数学", day:"水", period:1, teacher:"見本 花子", credits:2, absence:1, memo:"期末試験とレポート" },
-  { id:3, name:"英語", day:"金", period:2, teacher:"見本 次郎", credits:1, absence:0, memo:"毎回小テストがある" },
+  { id:1, name:"Webプログラミング", day:"金", period:"2・3", teacher:"須田宇宙", credits:2, absence:1, memo:"レポート2回" },
 ];
 
 // 一覧
@@ -125,7 +122,7 @@ app.post("/courses", (req, res) => {
     id: id,
     name: req.body.name,
     day: req.body.day,
-    period: Number( req.body.period ),
+    period: req.body.period,
     teacher: req.body.teacher,
     credits: Number( req.body.credits ),
     absence: 0,
@@ -156,7 +153,7 @@ app.post("/courses/update/:number", (req, res) => {
   if( !detail ) return res.status(404).send('科目が見つかりません');
   detail.name = req.body.name;
   detail.day = req.body.day;
-  detail.period = Number( req.body.period );
+  detail.period = req.body.period;
   detail.teacher = req.body.teacher;
   detail.credits = Number( req.body.credits );
   detail.absence = Number( req.body.absence );
@@ -189,11 +186,9 @@ app.post("/courses/report/:number", (req, res) => {
 });
 
 // ==================== 研究室 ====================
-// ※研究室名，教授名，順位は架空のもの
 let labs = [
-  { id:1, name:"ネットワーク研究室", professor:"見本 太郎", category:"ネットワーク，移動体通信", money:1, atmosphere:"学生主体で活動している", status:"未検討" },
-  { id:2, name:"画像処理研究室", professor:"見本 桜", category:"画像処理，VR", money:3, atmosphere:"イベントが多い", status:"気になる" },
-  { id:3, name:"知能情報研究室", professor:"見本 健", category:"AI，ニューラルネットワーク", money:2, atmosphere:"学会発表に力を入れている", status:"見学した" },
+  { id:1, professor:"信川創", category:"脳・神経系におけるゆらぎの機能性の解析/工学的応用", money:1, atmosphere:"", status:"未検討" },
+  { id:2, professor:"三木大輔", category:"人間の動作を理解するためのAI", money:2, atmosphere:"", status:"未検討" },
 ];
 
 // 一覧
@@ -214,7 +209,6 @@ app.post("/labs", (req, res) => {
   }
   labs.push( {
     id: id,
-    name: req.body.name,
     professor: req.body.professor,
     category: req.body.category,
     money: Number( req.body.money ),
@@ -244,7 +238,6 @@ app.get("/labs/edit/:number", (req, res) => {
 app.post("/labs/update/:number", (req, res) => {
   const detail = labs[ req.params.number ];
   if( !detail ) return res.status(404).send('研究室が見つかりません');
-  detail.name = req.body.name;
   detail.professor = req.body.professor;
   detail.category = req.body.category;
   detail.money = Number( req.body.money );

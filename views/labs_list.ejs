@@ -8,15 +8,14 @@
   <h2>研究室の一覧</h2>
   <table>
     <thead>
-      <tr><th>ID</th><th>研究室名</th><th>教授名</th><th>検討状況</th><th>報告</th></tr>
+      <tr><th>ID</th><th>教授名</th><th>検討状況</th><th>報告</th></tr>
     </thead>
     <tbody>
       <% let number = 0 %>
       <% for( let row of data ) { %>
         <tr>
           <td><%= row.id %></td>
-          <td><a href="/labs/<%= number %>"><%= row.name %></a></td>
-          <td><%= row.professor %></td>
+          <td><a href="/labs/<%= number %>"><%= row.professor %></a></td>
           <td><%= row.status %></td>
           <td>
             <form action="/labs/report/<%= number %>" method="POST">

@@ -2,14 +2,13 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title><%= data.name %></title>
+  <title><%= data.professor %>研究室</title>
 </head>
 <body>
-  <h2><%= data.name %>の詳細</h2>
+  <h2><%= data.professor %>研究室の詳細</h2>
   <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>研究室名</td><td><%= data.name %></td></tr>
     <tr><td>教授名</td><td><%= data.professor %></td></tr>
     <tr><td>分野</td><td><%= data.category %></td></tr>
     <tr><td>科研費ランキング（順位）</td><td><%= data.money %></td></tr>
