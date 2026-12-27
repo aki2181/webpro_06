@@ -48,4 +48,26 @@ app.get("/spots/:number", (req, res) => {
   res.render('spots_detail', {id: number, data: detail} );
 });
 
-  app.listen(8080, () => console.log("Example app listening on port 8080!"));
+// Edit
+app.get("/spots/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = spots[ number ];
+  if( !detail ) return res.status(404).send('場所が見つかりません');
+  res.render('spots_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/spots/update/:number", (req, res) => {
+  const detail = spots[ req.params.number ];
+  if( !detail ) return res.status(404).send('場所が見つかりません');
+  detail.name = req.body.name;
+  detail.building = req.body.building;
+  detail.seat = req.body.seat;
+  detail.outlet = req.body.outlet;
+  detail.hours = req.body.hours;
+  detail.crowd = req.body.crowd;
+  detail.memo = req.body.memo;
+  res.redirect('/spots');
+});
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));
